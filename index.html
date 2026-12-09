@@ -661,6 +661,20 @@
     .rm-gallery { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: -6px 0 28px; align-items: stretch; }
     .rm-gallery img { display: block; width: 100%; height: 100%; aspect-ratio: 1100 / 1300; object-fit: cover; border-radius: 18px; border: 3px solid var(--charcoal); }
     @media (max-width: 640px) { .rm-gallery { grid-template-columns: 1fr; } }
+    .ve-grid { display: flex; flex-wrap: wrap; gap: 16px; margin-bottom: 22px; }
+    .ve-grid img { display: block; min-width: 0; height: auto; border-radius: 18px; border: 3px solid var(--charcoal); }
+    .ve-grid .tall { flex: .75 1 0; }
+    .ve-grid .tags { flex: 1.333 1 0; }
+    .ve-grid .full { flex: 1 1 100%; width: 100%; }
+    @media (max-width: 640px) { .ve-grid .tall, .ve-grid .tags { flex: 1 1 100%; width: 100%; } }
+    .ve-site { background: #4A2A33; }
+    .award-badge { display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px 8px 10px; border-radius: 999px; background: var(--lime); color: var(--ink);
+      border: 2px solid var(--charcoal); box-shadow: 0 3px 0 var(--charcoal); font-weight: 800; font-size: .85rem; letter-spacing: .01em; line-height: 1.2; transform: rotate(-3deg); }
+    .aw-star { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--charcoal); color: var(--lime); font-size: .8rem; }
+    .proj-media { position: relative; }
+    .proj-media .award-badge { position: absolute; top: 14px; left: 14px; z-index: 2; }
+    .award-row { margin: 8px 0 0; padding: 8px 6px 10px; }
+    @media (max-width: 600px) { .award-badge { font-size: .72rem; padding: 6px 11px 6px 8px; } .proj-media .award-badge { top: 10px; left: 10px; } }
     .proj-link-center { display: flex; justify-content: center; margin-top: 8px; }
     .proj-link-pulse { position: relative; animation: linkPulse 1.8s ease-in-out infinite; }
     .proj-link-pulse::after { content: ""; position: absolute; inset: -3px; border-radius: 999px; border: 3px solid var(--lime); animation: linkRing 1.8s ease-out infinite; pointer-events: none; }
@@ -1094,7 +1108,7 @@
     <button class="poster-close" id="resumeClose" aria-label="Close">✕</button>
     <div class="resume-sheet">
       <div class="resume-doc">
-        <img src="assets/resume/resume-long.jpg" alt="Keely Boland resume: work experience at Queensland Art Gallery and Gallery of Modern Art, Broken Hearts Burger Club and Target Carindale; education at QUT; skills, qualifications, references and availability">
+        <img src="assets/resume/resume-long.jpg" alt="Keely Boland design resume: Design Intern at Beinc, Food and Beverage Supervisor at QAGOMA, Restaurant Manager at Broken Hearts Burger Club and Team Member at Target; Bachelor of Design (Visual Communication) at QUT; skills, qualifications and a reference">
       </div>
       <a class="btn" href="assets/resume/keely-boland-resume.pdf" download="Keely-Boland-Resume.pdf">Download resume (PDF) ↓</a>
     </div>
@@ -1133,10 +1147,21 @@
       <div class="wrap scroll-stack" id="projStack">
         <div class="scroll-stack__inner">
 
-          <button class="scroll-stack-card proj-card" data-project="bloom" style="--c: #6ACBF1;">
-            <span class="proj-media"><img src="assets/projects/bloom-card.jpg" alt="BLOOM, a garden guide to childhood cancer: pink bubbly logo surrounded by colourful flowers, stars and squiggles on sky blue" loading="lazy"></span>
+          <button class="scroll-stack-card proj-card" data-project="venera" style="--c: #B4B4AA;">
+            <span class="proj-media"><img src="assets/projects/venera-billboard.jpg" alt="Three Venera posters on a sunlit wall, each with the Venera emblem and Premium Antique Restoration over tiger-print, pale blue and olive velvet upholstery" loading="lazy"></span>
             <span class="proj-text">
               <span class="label">Project · 01</span>
+              <span class="proj-title">Venera</span>
+              <span class="proj-sub">Branding &middot; premium antique restoration</span>
+              <span class="proj-blurb">An identity for a hand-restoration studio, built around an emblem that is both an antique chair and a V.</span>
+              <span class="proj-more">Read more →</span>
+            </span>
+          </button>
+
+          <button class="scroll-stack-card proj-card" data-project="bloom" style="--c: #6ACBF1;">
+            <span class="proj-media"><span class="award-badge"><span class="aw-star" aria-hidden="true">&#9733;</span> Recognised with an Adobe Creative Award</span><img src="assets/projects/bloom-card.jpg" alt="BLOOM, a garden guide to childhood cancer: pink bubbly logo surrounded by colourful flowers, stars and squiggles on sky blue" loading="lazy"></span>
+            <span class="proj-text">
+              <span class="label">Project · 02</span>
               <span class="proj-title">BLOOM</span>
               <span class="proj-sub">A Garden Guide to Childhood Cancer</span>
               <span class="proj-blurb">A garden-themed initiative helping kids in cancer treatment understand and talk about their feelings.</span>
@@ -1147,7 +1172,7 @@
           <button class="scroll-stack-card proj-card" data-project="zine" style="--c: var(--pink);">
             <span class="proj-media"><img src="assets/projects/zine-card.jpg" alt="Franklin Gothic zine spread: a contents page with CONTENTS set in a circle around a large C, opposite Franklin Gothic is so universal even punks use it inside an ornate blue frame" loading="lazy"></span>
             <span class="proj-text">
-              <span class="label">Project · 02</span>
+              <span class="label">Project · 03</span>
               <span class="proj-title">Franklin Gothic</span>
               <span class="proj-sub">Bold Against Noise, a typographic zine</span>
               <span class="proj-blurb">A zine on how an American print typeface became a staple of grunge and punk.</span>
@@ -1158,7 +1183,7 @@
           <button class="scroll-stack-card proj-card" data-project="p3" style="--c: var(--coral);">
             <span class="proj-media"><img src="assets/projects/dartfrog-mockup.jpg" alt="Dart Frog typeface posters pasted on a street wall: two black and white frog pattern posters reading unleash your pattern, and a full alphabet specimen" loading="lazy"></span>
             <span class="proj-text">
-              <span class="label">Project · 03</span>
+              <span class="label">Project · 04</span>
               <span class="proj-title">Dart Frog</span>
               <span class="proj-sub">An original typeface</span>
               <span class="proj-blurb">A typeface inspired by the patterns of poison dart frogs, made for World Science Festival Brisbane.</span>
@@ -1169,7 +1194,7 @@
           <button class="scroll-stack-card proj-card" data-project="rhythmixed" style="--c: #F26A2B;">
             <span class="proj-media"><img src="assets/projects/rhythmixed-cover.jpg" alt="Rhythmixed logo suite over a warm, blurred dance floor: the dancing-legs R in a white circle, the app tile with wordmark, and rm. monograms in white, orange and pale green" loading="lazy"></span>
             <span class="proj-text">
-              <span class="label">Project · 04</span>
+              <span class="label">Project · 05</span>
               <span class="proj-title">Rhythmixed</span>
               <span class="proj-sub">Branding &middot; by dancers, for dancers</span>
               <span class="proj-blurb">A bold, energetic identity for a dance brand, built around an R that dances.</span>
@@ -1180,7 +1205,7 @@
           <button class="scroll-stack-card proj-card" data-project="p2" style="--c: var(--lime);">
             <span class="proj-media"><img src="assets/projects/dwarf-card.jpg" alt="Meet Earth's Mini Neighbours infographic: title over a glowing sun, with Ceres and Earth plotted by distance from the Sun" loading="lazy"></span>
             <span class="proj-text">
-              <span class="label">Project · 05</span>
+              <span class="label">Project · 06</span>
               <span class="proj-title">Meet Earth&rsquo;s Mini Neighbours</span>
               <span class="proj-sub">Dwarf planets infographic</span>
               <span class="proj-blurb">An infographic comparing the dwarf planets with Earth, with the design document behind it.</span>
@@ -1195,6 +1220,55 @@
       </div>
 
       <!-- Full write-ups shown when a card is clicked -->
+      <template id="proj-venera">
+        <p class="label">Project · 01</p><h2>Venera</h2><p class="proj-sub">Branding &middot; premium antique restoration</p>
+        <ul class="project-tags"><li>Branding</li><li>Logo design</li><li>Visual identity</li><li>Web design</li></ul>
+        <img class="proj-media-wide" src="assets/projects/venera-hero.jpg" alt="Venera wordmark over an embossed plum pattern of the emblem: short for venerable, accorded a great deal of respect because of age, wisdom, or character" width="1800" height="820">
+        <p class="proj-lede">Venera, short for venerable: accorded a great deal of respect because of age, wisdom, or character. Venera is a premium antique restoration studio that finds old pieces, reupholsters them, decorates them by hand and brings them back to life.</p>
+        <p>The identity leans into that respect for age. Deep plum, olive and stone greys, the Recia typeface in regular and italic, and torn-edge papers and embossing give it the feel of something handled with care.</p>
+
+        <section class="proj-section">
+          <p class="label">Identity</p>
+          <h3>The Venera Mark</h3>
+          <img class="proj-media-wide" src="assets/projects/venera-logo-breakdown.jpg" alt="Venera logo breakdown: the outline of an antique chair plus a V with leaves at its base form the Venera emblem; stacked and linear lockups; colours 2C1618, B4B4AA, 555123, 54323B, 737D6C; Recia regular and italic" loading="lazy" width="1800" height="1553">
+          <p>The emblem is built from two parts: the outline of an antique chair, and the V for Venera with leaves at its base. Together they form a mark that works stacked with the wordmark or on its own.</p>
+        </section>
+
+        <section class="proj-section">
+          <p class="label">The collection</p>
+          <h3>Restored Pieces</h3>
+          <video class="proj-media-wide" poster="assets/projects/venera-furniture.jpg" autoplay muted loop playsinline aria-label="Animation cycling through restored Venera furniture: a velvet settee, an olive chrome armchair, a pair of tub chairs with a side table, and a woven lounge chair">
+            <source src="assets/projects/venera-furniture.webm" type="video/webm">
+            <source src="assets/projects/venera-furniture.mp4" type="video/mp4">
+          </video>
+        </section>
+
+        <section class="proj-section">
+          <p class="label">Print</p>
+          <h3>Service Cards &amp; Swing Tags</h3>
+          <div class="ve-grid">
+            <img class="tall" src="assets/projects/venera-service-card.jpg" alt="Torn-edge Venera service card taped over rust and cream cheesecloth: Antique Restoration, reupholstery by hand. We find the piece, reupholster it, decorate it by hand, bring it back to life" loading="lazy" width="900" height="1200">
+            <img class="tags" src="assets/projects/venera-tags.jpg" alt="Two torn-edge Venera swing tags on velvet: an olive tag reading venera, thanks for giving this antique a new life, and a plum care tag with the emblem cut out" loading="lazy" width="1600" height="1200">
+            <img class="full" src="assets/projects/venera-service-velvet.jpg" alt="Olive Venera services and supplies card on red patterned velvet, listing restoration, refinishing, supplies and bespoke services with an embossed emblem" loading="lazy" width="1600" height="926">
+          </div>
+        </section>
+
+        <section class="proj-section">
+          <p class="label">Website</p>
+          <h3>Choose Your Fabric</h3>
+          <video class="proj-media-wide" poster="assets/projects/venera-walkthrough.jpg" autoplay muted loop playsinline aria-label="Walkthrough of the Venera website on a desktop monitor against an embossed plum wall: the furniture hero, then the fabric swatch section reading we source premium fabrics worldwide, so all you have to do is say yes">
+            <source src="assets/projects/venera-walkthrough.webm" type="video/webm">
+            <source src="assets/projects/venera-walkthrough.mp4" type="video/mp4">
+          </video>
+          <video class="proj-media-wide ve-site" poster="assets/projects/venera-site.jpg" autoplay muted loop playsinline aria-label="Screen recording of the Venera website: a fan of fabric swatches hanging from a swing tag; choosing a swatch reupholsters a settee in that fabric, and the care tag swings in">
+            <source src="assets/projects/venera-site.webm" type="video/webm">
+            <source src="assets/projects/venera-site.mp4" type="video/mp4">
+          </video>
+          <p>An interactive section of the Venera website: a fan of fabric swatches hangs from a swing tag, and choosing one reupholsters the settee in that fabric.</p>
+        </section>
+
+        <img class="proj-media-wide" src="assets/projects/venera-billboard.jpg" alt="Three Venera posters on a sunlit wall, each with the emblem and Premium Antique Restoration over different upholstery" loading="lazy" width="1200" height="738">
+      </template>
       <template id="proj-bloom">
         <!-- intro animation: plays from the start each time the project opens, then rests on the logo -->
         <video class="proj-intro" data-end="assets/projects/bloom-intro-end.jpg"
@@ -1202,9 +1276,10 @@
           <source src="assets/projects/bloom-intro.webm" type="video/webm">
           <source src="assets/projects/bloom-intro.mp4" type="video/mp4">
         </video>
-        <p class="label">Project · 01</p>
+        <p class="label">Project · 02</p>
         <h2>BLOOM</h2>
         <p class="proj-sub">A Garden Guide to Childhood Cancer</p>
+        <p class="award-row"><span class="award-badge"><span class="aw-star" aria-hidden="true">&#9733;</span> Recognised with an Adobe Creative Award</span></p>
         <ul class="project-tags"><li>Illustration</li><li>Character design</li><li>Information design</li><li>Editorial</li><li>Packaging</li></ul>
         <p class="proj-lede">BLOOM is an initiative hospitals can integrate into existing systems, transforming the juice cartons nurses hand out at meals, chemotherapy sessions and appointments into an educational tool for children with cancer. Each lid carries a collectable character sticker that gradually builds into a personalised activity book. With current resources designed for adults, BLOOM uses child-centred information design to reduce fear, spark conversations between children, families and carers, and provide comfort.</p>
         <div class="proj-process">
@@ -1282,7 +1357,7 @@
 
       </template>
       <template id="proj-p2">
-        <p class="label">Project · 05</p><h2>Meet Earth&rsquo;s Mini Neighbours</h2><p class="proj-sub">Dwarf planets infographic &middot; DVB302</p>
+        <p class="label">Project · 06</p><h2>Meet Earth&rsquo;s Mini Neighbours</h2><p class="proj-sub">Dwarf planets infographic &middot; DVB302</p>
         <ul class="project-tags"><li>Information design</li><li>Data visualisation</li><li>Infographic</li></ul>
         <p class="proj-lede">The commonly forgotten dwarf planets are here to reclaim their spot in the solar system. This infographic compares Ceres, Pluto, Haumea, Makemake and Eris with Earth by distance from the Sun, orbit, characteristics and gravity, followed by the design document explaining the choices behind it.</p>
         <div class="long-scroll">
@@ -1294,7 +1369,7 @@
         </div>
       </template>
       <template id="proj-rhythmixed">
-        <p class="label">Project · 04</p><h2>Rhythmixed</h2><p class="proj-sub">Branding &middot; by dancers, for dancers</p>
+        <p class="label">Project · 05</p><h2>Rhythmixed</h2><p class="proj-sub">Branding &middot; by dancers, for dancers</p>
         <ul class="project-tags"><li>Branding</li><li>Logo design</li><li>Visual identity</li></ul>
         <img class="proj-media-wide" src="assets/projects/rhythmixed-banner.jpg" alt="Rhythmixed banner: a motion-blurred silhouette walking across an orange wall, with the rm. monogram and by dancers, for dancers" width="1600" height="1000">
         <div class="rm-gallery">
@@ -1308,7 +1383,7 @@
         </div>
       </template>
       <template id="proj-p3">
-        <p class="label">Project · 03</p><h2>Dart Frog</h2><p class="proj-sub">An original typeface &middot; DVB201</p>
+        <p class="label">Project · 04</p><h2>Dart Frog</h2><p class="proj-sub">An original typeface &middot; DVB201</p>
         <ul class="project-tags"><li>Type design</li><li>Lettering</li><li>Poster</li></ul>
         <p class="proj-lede">Dart Frog is an original typeface designed from first concept through to a working font file, poster and design documentation, responding to World Science Festival Brisbane. Poison dart frogs use bold colour and pattern to signal that they are toxic, and every species carries its own. Those patterns shaped the fluid, dripping letterforms, with the poster inviting you to &ldquo;unleash your pattern&rdquo;.</p>
         <img class="proj-media-wide" src="assets/projects/dartfrog-mockup.jpg" alt="Dart Frog posters pasted on a street wall as a person walks past: frog pattern posters reading unleash your pattern, and a full alphabet specimen" loading="lazy">
@@ -1359,7 +1434,7 @@
         </section>
       </template>
       <template id="proj-zine">
-        <p class="label">Project · 02</p><h2>Franklin Gothic</h2><p class="proj-sub">Bold Against Noise &middot; a typographic zine</p>
+        <p class="label">Project · 03</p><h2>Franklin Gothic</h2><p class="proj-sub">Bold Against Noise &middot; a typographic zine</p>
         <ul class="project-tags"><li>Editorial</li><li>Typography</li><li>Zine</li></ul>
         <p class="proj-lede">A typographic zine showing how Franklin Gothic, a typeface developed in twentieth-century America, became so culturally universal that it is now prolific in grunge and punk visual language. Duotone navy and off-white, distressed textures and bleeding effects reference 90s grunge media, while the hierarchy relies solely on Franklin Gothic&rsquo;s own weight system.</p>
 
