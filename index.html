@@ -947,7 +947,7 @@
     </div>
 
     <h1 class="hi hi-left">Hi, I'm <span class="coral">Keely,</span></h1>
-    <p class="hi hi-right">A Junior Graphic <span class="blue">Designer</span></p>
+    <p class="hi hi-right">A Graphic <span class="blue">Designer</span></p>
     <button class="hi-scroll" id="scrollCue">scroll to find out more <span>↓</span></button>
   </main>
 
@@ -1108,9 +1108,9 @@
     <button class="poster-close" id="resumeClose" aria-label="Close">✕</button>
     <div class="resume-sheet">
       <div class="resume-doc">
-        <img src="assets/resume/resume-long.jpg" alt="Keely Boland design resume: Design Intern at Beinc, Food and Beverage Supervisor at QAGOMA, Restaurant Manager at Broken Hearts Burger Club and Team Member at Target; Bachelor of Design (Visual Communication) at QUT; skills, qualifications and a reference">
+        <img src="assets/resume/resume-long.jpg?v=2" alt="Keely Boland design resume: Design Intern at Beinc, Food and Beverage Supervisor at QAGOMA, Restaurant Manager at Broken Hearts Burger Club and Team Member at Target; Bachelor of Design (Visual Communication) at QUT; skills, qualifications and a reference">
       </div>
-      <a class="btn" href="assets/resume/keely-boland-resume.pdf" download="Keely-Boland-Resume.pdf">Download resume (PDF) ↓</a>
+      <a class="btn" href="assets/resume/keely-boland-resume.pdf?v=2" download="Keely-Boland-Resume.pdf">Download resume (PDF) ↓</a>
     </div>
   </div>
 
@@ -1646,6 +1646,15 @@
   /* ================================================================
      BUBBLEGUM — scrolling blows the bubble instead of moving the page
      ================================================================ */
+  /* Browser Back button: each layer you open (the page, a category, a project, a poster, the resume)
+     adds a history step, so Back closes just that layer instead of leaving the site */
+  let navPopping = false, navIgnore = 0, navPending = 0;
+  history.replaceState({ kb: 0 }, '');
+  function navPush() { history.pushState({ kb: 1 }, ''); }
+  function navPop() {          // a layer was closed from a button/Esc: drop its history step too
+    if (navPopping) return;
+    if (navPending++ === 0) queueMicrotask(() => { const n = navPending; navPending = 0; navIgnore++; history.go(-n); });
+  }
   let mode = 'home';          // 'home' = blowing the bubble, 'page' = inside it, scrolling normally
   let target = 0, prog = 0;   // target = where the scroll wants it, prog = smoothed value on screen
   let lastInput = 0, pendingAnchor = null;
@@ -1658,7 +1667,7 @@
   }
   function openPage(anchor) { if (mode === 'home') { pendingAnchor = anchor || null; target = 1; lastInput = performance.now(); } }
   function enterPage() {
-    mode = 'page'; prog = target = 1;
+    mode = 'page'; prog = target = 1; navPush();
     page.classList.add('open'); shine.style.opacity = 0; layer.style.opacity = 0;
     page.scrollTop = 0; page.focus({ preventScroll: true });
     if (!pendingAnchor && !reduceMotion) page.classList.add('locked');   // nav links skip the wait
@@ -1672,7 +1681,7 @@
   }
   function exitPage() {
     if (mode !== 'page') return;
-    mode = 'home'; target = 0; lastInput = performance.now();
+    mode = 'home'; target = 0; lastInput = performance.now(); navPop();
     page.classList.remove('open', 'locked'); page.scrollTop = 0;
     last = performance.now();
   }
@@ -1712,7 +1721,7 @@
   const resumeSheet = resumeView.querySelector('.resume-sheet');
   function openResume(e) {
     const books = document.getElementById('books').getBoundingClientRect();
-    resumeView.classList.add('open'); resumeView.setAttribute('aria-hidden', 'false');
+    resumeView.classList.add('open'); resumeView.setAttribute('aria-hidden', 'false'); navPush();
     if (!reduceMotion) {
       const dx = books.left + books.width / 2 - innerWidth / 2, dy = books.top + books.height / 2 - innerHeight / 2;
       resumeSheet.animate([
@@ -1725,7 +1734,7 @@
   }
   function closeResume() {
     if (!resumeView.classList.contains('open')) return;
-    resumeView.classList.remove('open'); resumeView.setAttribute('aria-hidden', 'true');
+    resumeView.classList.remove('open'); resumeView.setAttribute('aria-hidden', 'true'); navPop();
     document.getElementById('books').focus({ preventScroll: true });
   }
   document.getElementById('books').addEventListener('click', openResume);
@@ -1771,6 +1780,7 @@
     catView.style.setProperty('--oy', ((y ?? innerHeight / 2) - vr.top) + 'px');
     catView.scrollTop = 0;
     catView.classList.add('show'); catView.setAttribute('aria-hidden', 'false');
+    if (!catOpen) navPush();
     catOpen = true; catView.focus({ preventScroll: true });
     if (key === 'posters') requestAnimationFrame(() => posterCarousel.replay());
     armReveal(catView.querySelector('.cat-panel.active'), catView);
@@ -1786,7 +1796,7 @@
     if (typeof closeProject === 'function') closeProject();
     if (!catOpen) return;
     catView.classList.remove('show'); catView.setAttribute('aria-hidden', 'true');
-    catOpen = false; page.focus({ preventScroll: true });
+    catOpen = false; navPop(); page.focus({ preventScroll: true });
   }
   catView.querySelectorAll('.cat-back').forEach(b => b.addEventListener('click', closeCat));
   addEventListener('keydown', e => { if (e.key === 'Escape') closeCat(); });
@@ -2401,6 +2411,7 @@
   function openPoster(i, x, y) {
     showPoster(i);
     lastFocus = document.activeElement;
+    if (!posterView.classList.contains('open')) navPush();
     posterView.classList.add('open'); posterView.setAttribute('aria-hidden', 'false');
     if (!reduceMotion) {
       // grow out of the spot you clicked
@@ -2415,8 +2426,9 @@
     document.getElementById('posterClose').focus({ preventScroll: true });
   }
   function closePoster() {
-    if (!posterView.classList.contains('open')) return;
-    const done = () => { posterView.classList.remove('open'); posterView.setAttribute('aria-hidden', 'true'); lastFocus?.focus?.({ preventScroll: true }); };
+    if (!posterView.classList.contains('open') || posterView.dataset.closing) return;
+    navPop(); posterView.dataset.closing = 1;
+    const done = () => { delete posterView.dataset.closing; posterView.classList.remove('open'); posterView.setAttribute('aria-hidden', 'true'); lastFocus?.focus?.({ preventScroll: true }); };
     if (reduceMotion) return done();
     posterBig.animate([{ transform: 'none', opacity: 1 }, { transform: 'scale(.6) rotate(4deg)', opacity: 0 }],
       { duration: 220, easing: 'ease-in', fill: 'forwards' }).onfinish = function () { done(); this.cancel(); };
@@ -2660,13 +2672,14 @@
       if (reduceMotion) { intro.poster = intro.dataset.end; intro.querySelectorAll('source').forEach(x => x.remove()); intro.load(); }   // just show the final logo
       else { intro.load(); intro.play().catch(() => {}); }
     }
+    if (!projView.classList.contains('open')) navPush();
     projView.classList.add('open'); projView.setAttribute('aria-hidden', 'false');
     projBody.querySelectorAll('video[autoplay]').forEach(v => { if (!reduceMotion) v.play().catch(() => {}); });
     projView.focus({ preventScroll: true });
   }
   function closeProject() {
     if (!projView.classList.contains('open')) return false;
-    projView.classList.remove('open'); projView.setAttribute('aria-hidden', 'true');
+    projView.classList.remove('open'); projView.setAttribute('aria-hidden', 'true'); navPop();
     projBody.querySelectorAll('video').forEach(v => v.pause());
     catView.focus({ preventScroll: true }); return true;
   }
@@ -2694,6 +2707,19 @@
   document.querySelectorAll('.proj-card').forEach(c => c.addEventListener('click', () => openProject(c.dataset.project)));
   document.getElementById('projBack').addEventListener('click', closeProject);
   addEventListener('keydown', e => { if (e.key === 'Escape' && projView.classList.contains('open')) { e.stopImmediatePropagation(); closeProject(); } }, true);
+
+  // Back button closes whatever is on top
+  addEventListener('popstate', () => {
+    if (navIgnore) { navIgnore--; return; }
+    navPopping = true;
+    try {
+      if (posterView.classList.contains('open')) closePoster();
+      else if (resumeView.classList.contains('open')) closeResume();
+      else if (projView.classList.contains('open')) closeProject();
+      else if (catOpen) closeCat();
+      else if (mode === 'page') exitPage();
+    } finally { navPopping = false; }
+  });
 
   // buttons & nav links
   document.getElementById('scrollCue').addEventListener('click', () => openPage());
